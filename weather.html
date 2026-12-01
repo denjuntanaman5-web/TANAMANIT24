@@ -8,7 +8,27 @@
 </head>
 <body>
 
+<body>
+
 <h1>Weather Forecast Application</h1>
+
+<h2>Select Location</h2>
+<button onclick="getGPSLocation()">Use My GPS</button>
+<button onclick="getWeather()">Manual Location</button>
+<p id="locationResult">Select a location to view weather information.</p>
+<hr>
+
+<div class="container">
+    <div id="map"></div>
+    <div class="weather-info" id="weatherResult">
+        <h2>Current Weather</h2>
+    </div>
+</div>
+
+<hr>
+<div id="forecastResult"></div>
+
+</body>
 
 
 </body>
