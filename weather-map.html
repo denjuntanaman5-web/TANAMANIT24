@@ -4,6 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Weather Forecast Application</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+body { font-family: Arial; margin: 20px; }
+.container, .forecast-container { display: flex; gap: 15px; flex-wrap: wrap; }
+#map { height: 500px; flex: 1; min-width: 300px; }
+.weather-info { flex: 1; min-width: 250px; }
+.forecast-card { flex: 1; min-width: 150px; padding: 15px; border: 1px solid #ddd; border-radius: 8px; text-align: center; }
+.forecast-card img { width: 80px; }
+button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+.popup-weather { text-align: center; }
+.popup-weather img { width: 60px; }
+@media (max-width: 700px) {
+    .container { flex-direction: column; }
+    #map { height: 400px; flex: none; }
+}
+</style>
 </head>
 <body>
 
