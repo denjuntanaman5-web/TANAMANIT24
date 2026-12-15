@@ -64,6 +64,20 @@ L.control.layers({ "OpenStreetMap": osm, "Satellite": satellite }).addTo(map);
 
 let marker;
 
+// GPS Location
+
+function getGPSLocation() {
+    if (!navigator.geolocation) {
+        alert("Geolocation is not supported by this browser.");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        position => getWeatherByCoordinates(position.coords.latitude, position.coords.longitude),
+        error => alert("GPS Error: " + error.message)
+    );
+}
+
 // Get Current Weather and Forecast
 
 async function getWeatherByCoordinates(lat, lon) {
