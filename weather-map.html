@@ -70,6 +70,22 @@ async function getWeatherByCoordinates(lat, lon) {
     document.getElementById("locationResult").innerHTML = "Loading weather...";
 
     try {
+        const url = `https://api.openweathermap.org/data/2.5/`;
+
+        const params = `lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`;
+
+        // Current Weather
+
+        const response = await fetch(`${url}weather?${params}`);
+        if (!response.ok) throw new Error("Unable to retrieve weather.");
+
+        const data = await response.json();
+        const name = `${data.name}, ${data.sys.country}`;
+        const icon = data.weather[0].icon;
+        const description = data.weather[0].description;
+
+        document.getElementById("locationResult").innerHTML = `Location: ${name}`;
+
     } catch (error) {
         document.getElementById("locationResult").innerHTML = "Unable to load weather information.";
         alert(error.message);
