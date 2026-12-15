@@ -64,6 +64,17 @@ L.control.layers({ "OpenStreetMap": osm, "Satellite": satellite }).addTo(map);
 
 let marker;
 
+// Get Current Weather and Forecast
+
+async function getWeatherByCoordinates(lat, lon) {
+    document.getElementById("locationResult").innerHTML = "Loading weather...";
+
+    try {
+    } catch (error) {
+        document.getElementById("locationResult").innerHTML = "Unable to load weather information.";
+        alert(error.message);
+    }
+}
 
 </script>
 
