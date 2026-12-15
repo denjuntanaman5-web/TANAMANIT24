@@ -99,6 +99,12 @@ function getGPSLocation() {
     );
 }
 
+// Map Click
+
+map.on('click', e => {
+    getWeatherByCoordinates(e.latlng.lat, e.latlng.lng);
+});
+
 // Get Current Weather and Forecast
 
 async function getWeatherByCoordinates(lat, lon) {
